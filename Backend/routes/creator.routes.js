@@ -5,6 +5,9 @@ const {
   updateInquiryStatus,
   convertInquiry,
   listProjects,
+  listProjectFeedbacks,
+  toggleFeedbackTestimonial,
+  listPortfolioItems,
   createPortfolioItem,
   updatePortfolioItem,
   deletePortfolioItem,
@@ -27,7 +30,15 @@ router.patch(
 router.post("/inquiries/:id/convert", convertInquiry);
 
 router.get("/projects", listProjects);
+router.get("/projects/:projectId/feedbacks", listProjectFeedbacks);
+router.post(
+  "/projects/:projectId/feedback/:feedbackId/testimonial",
+  [body("isPublicTestimonial").isBoolean()],
+  validate,
+  toggleFeedbackTestimonial
+);
 
+router.get("/portfolio", listPortfolioItems);
 router.post(
   "/portfolio",
   [body("title").notEmpty(), body("slug").notEmpty()],

@@ -25,3 +25,5 @@ const portfolioItemSchema = new mongoose.Schema(
 
 module.exports = mongoose.model("PortfolioItem", portfolioItemSchema);
 
+
+

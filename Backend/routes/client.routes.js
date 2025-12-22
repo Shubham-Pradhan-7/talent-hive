@@ -12,11 +12,13 @@ router.use(authenticate, requireRole("client"));
 router.get("/projects", listProjects);
 router.post(
   "/projects/:id/feedback",
-  [body("comment").isLength({ min: 3 })],
+  [body("comment").isLength({ min: 3 }), body("isPublicTestimonial").optional().isBoolean()],
   validate,
   addFeedback
 );
 router.post("/projects/:id/approve-final", approveFinal);
 
 module.exports = router;
+
+
 

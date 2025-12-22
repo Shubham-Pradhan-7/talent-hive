@@ -22,11 +22,11 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-userSchema.pre("save", async function hashPassword(next) {
-  if (!this.isModified("password")) return next();
+// Hash password before saving; async middleware should not use `next`
+userSchema.pre("save", async function hashPassword() {
+  if (!this.isModified("password")) return;
   const salt = await bcrypt.genSalt(10);
   this.password = await bcrypt.hash(this.password, salt);
-  next();
 });
 
 userSchema.methods.comparePassword = function comparePassword(candidate) {
@@ -42,4 +42,6 @@ userSchema.methods.generateAuthToken = function generateAuthToken() {
 };
 
 module.exports = mongoose.model("User", userSchema);
+
+
 

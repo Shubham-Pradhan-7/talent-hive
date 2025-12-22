@@ -1,9 +1,15 @@
 const Project = require("../models/project.model");
 const Feedback = require("../models/feedback.model");
 
-const listProjects = async (req, res) => {
-  const projects = await Project.find({ client: req.user._id }).sort({ updatedAt: -1 });
-  res.json({ projects });
+const listProjects = async (req, res, next) => {
+  try {
+    const projects = await Project.find({ client: req.user._id })
+      .sort({ updatedAt: -1 })
+      .populate("creator", "name email");
+    res.json({ projects });
+  } catch (error) {
+    next(error);
+  }
 };
 
 const addFeedback = async (req, res) => {
@@ -16,6 +22,7 @@ const addFeedback = async (req, res) => {
     rating: req.body.rating,
     comment: req.body.comment,
     milestoneIndex: req.body.milestoneIndex,
+    isPublicTestimonial: !!req.body.isPublicTestimonial,
   });
 
   res.status(201).json({ feedback });
@@ -32,4 +39,6 @@ const approveFinal = async (req, res) => {
 };
 
 module.exports = { listProjects, addFeedback, approveFinal };
+
+
 
